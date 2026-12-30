@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
-import notFoundArt from '../assets/img/not-found.svg'
 import { PageHead } from '../components/PageHead'
+import { SignalField } from '../components/SignalField'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 interface NotFoundPageProps {
@@ -16,8 +16,11 @@ export function NotFoundPage({ what = 'page' }: NotFoundPageProps) {
         The address may be mistyped, or the {what} was removed.
       </PageHead>
       <div className="container page-body">
-        <img className="not-found-art" src={notFoundArt} alt="" width="320" height="240" />
-        <p><Link to="/advisories">Browse all advisories</Link> or go back to the <Link to="/">home page</Link>.</p>
+        <div className="not-found-actions">
+          <Link className="button" to="/advisories">Browse all advisories</Link>
+          <Link className="button button-secondary" to="/">Go to the home page</Link>
+        </div>
+        <div className="stage not-found-stage"><SignalField shape="404" /></div>
       </div>
     </main>
   )

@@ -43,27 +43,30 @@ Alle Pfade relativ zu `client/`.
 | | src/lib/csaf.ts | Z. 11 (Discriminated Union `ValidationResult`), Z. 53 (`validateCsaf(input: unknown)`), Z. 171 (`toAdvisory`) |
 | | src/lib/severity.ts | Z. 31, 35 (Type Guards `value is Severity`) |
 | | src/lib/filter.ts | Z. 6 (`AdvisoryFilters`), Filtern und Sortieren als reine Funktionen |
-| Komponenten | src/components/ | 16 Komponenten, z. B. `AdvisoryCard`, `AdvisoryTable`, `FilterPanel`, `SeverityBadge`, `StatusLabel`, `VulnerabilityPanel`, `ProductStatusTable`, `RevisionHistory`, `ValidationErrors` |
+| Komponenten | src/components/ | 20 Komponenten, z. B. `AdvisoryCard`, `AdvisoryTable`, `FilterPanel`, `ProductCheck`, `SeverityBadge`, `StatusLabel`, `VulnerabilityPanel`, `ProductStatusTable`, `RevisionHistory`, `ValidationErrors` |
 | | src/pages/ | Eine Komponente pro Route |
 | Daten über Props | src/App.tsx | Z. 29–33 (`advisories` und `onPublish` an die Seiten) |
-| | src/components/AdvisoryTable.tsx | Props-Interface Z. 8; wiederverwendet in src/pages/AdvisoriesPage.tsx Z. 63 und src/pages/OrganizationPage.tsx Z. 49 |
-| | src/components/FilterPanel.tsx | Z. 5 (`filters`, `organizations`, `onChange`, `onReset`); Callback nach oben in src/pages/AdvisoriesPage.tsx Z. 38 |
+| | src/components/AdvisoryTable.tsx | Props-Interface Z. 8; wiederverwendet in src/pages/AdvisoriesPage.tsx Z. 64 und src/pages/OrganizationPage.tsx Z. 49 |
+| | src/components/FilterPanel.tsx | Z. 7 (`filters`, `organizations`, `onChange`, `onReset`, `resultCount`); Callback nach oben in src/pages/AdvisoriesPage.tsx Z. 38 |
 | | src/components/AdvisoryCard.tsx, SeverityBadge.tsx, StatusLabel.tsx | Kleine Anzeige-Komponenten mit typisierten Props, mehrfach verwendet |
 | useState | src/App.tsx | Z. 18 (alle Advisories), Z. 20 (`publish` ersetzt bzw. ergänzt) |
-| | src/pages/UploadPage.tsx | Z. 21–28 (kontrolliertes Formular, Fehlerliste, Prüfstatus) |
+| | src/pages/UploadPage.tsx | Z. 27–35 (kontrolliertes Formular, Fehlerliste, Prüfstatus) |
 | | src/pages/RegisterPage.tsx | Z. 34 (ein State-Objekt für das ganze Formular), Z. 37 (abgeleiteter Zustand `passwordsDiffer`) |
-| | src/components/SearchForm.tsx | Z. 8–9 |
+| | src/pages/HomePage.tsx | Z. 27 (Suche als gemeinsamer State: `SearchForm` in Z. 43 ändert ihn, `ProductCheck` in Z. 57 zeigt die passenden Produkte) |
+| | src/components/ProductCheck.tsx, Walkthrough.tsx | Z. 37 (ausgewähltes Produkt), Z. 68 (aktiver Schritt) |
 | useEffect | src/hooks/useDocumentTitle.ts | Z. 5 (Seitentitel je Route, eigener Hook) |
 | | src/components/Layout.tsx | Z. 11 (bei Routenwechsel nach oben scrollen) |
 | | src/components/ValidationErrors.tsx | Z. 12 (Fokus auf das Prüfergebnis setzen) |
-| Durchgängige Nutzeraktion: Formular → Liste | src/pages/UploadPage.tsx | Z. 34 (Datei lesen, JSON parsen, `validateCsaf`, `checkUpload`), Z. 69 (`onPublish`), Z. 70 (Weiterleitung zur Detailseite) |
+| | src/components/SignalField.tsx | Z. 59 (Canvas-Animation starten und beim Verlassen aufräumen) |
+| Durchgängige Nutzeraktion: Formular → Liste | src/pages/UploadPage.tsx | Z. 41 (Datei lesen, JSON parsen, `validateCsaf`, `checkUpload`), Z. 76 (`onPublish`), Z. 77 (Weiterleitung zur Detailseite) |
 | | src/App.tsx | Z. 20 (State-Update), danach sichtbar in Liste, Startseite und Herstellerseite |
 | | src/lib/upload.ts | Z. 22 (Plattformregeln: Herausgeber passt zur Organisation, keine doppelte ID, Revision muss neuer sein) |
 | Durchgängige Nutzeraktion: Filter | src/pages/AdvisoriesPage.tsx | Z. 19 (`useSearchParams`), Z. 21 (Filtern), Z. 25 (URL aktualisieren) |
-| | src/components/SearchForm.tsx | Z. 16 (Suche auf der Startseite führt zur gefilterten Liste) |
+| | src/components/SearchForm.tsx | Z. 21 (Suche auf der Startseite führt zur gefilterten Liste) |
+| | src/lib/products.ts | Z. 52, 81 (Produkte aus allen Advisories zusammenfassen und nach der Suche filtern) |
 | Routing mit React Router | src/App.tsx | Z. 27–36: 7 Routen plus 404 (`path="*"`), gemeinsames Layout als Elternroute |
 | | src/components/Layout.tsx | Z. 19 (`<Outlet />`) |
-| | src/components/SiteHeader.tsx | Z. 18–20 (`NavLink` setzt `aria-current`) |
+| | src/components/SiteHeader.tsx | Z. 36–38 (`NavLink` setzt `aria-current`) |
 | | src/pages/AdvisoryPage.tsx | Z. 28 (`useParams`), Z. 37 (Navigations-State nach dem Upload) |
 
 ### Entscheidungen in M2
@@ -72,7 +75,8 @@ Alle Pfade relativ zu `client/`.
 - **Echte CSAF-Dokumente als Beispieldaten:** Die Beispiele in `src/data/csaf/` sind CSAF-2.0-JSON und laufen beim Start durch dieselbe Validierung und Normalisierung wie ein Upload (`src/data/advisories.ts`). So gibt es nur einen Weg vom Dokument zur Anzeige, und das Originaldokument bleibt zum Download erhalten.
 - **Filter in der URL statt im State:** Die Filter stehen als Query-Parameter in der URL (`/advisories?severity=critical&status=fixed`). Damit lassen sich gefilterte Listen als Link teilen, der Zurück-Button funktioniert, und die Suche auf der Startseite verlinkt einfach dorthin.
 - **State in `App` statt Context oder Store:** Es gibt genau einen geteilten Zustand (die Advisories), der über Props an die Seiten geht. Context oder eine Bibliothek wie Redux wären dafür zu viel; in M3 ersetzt ein Fetch gegen das Backend diesen State.
-- **Liquid-Glass-Design:** Das CSS aus M1 in `src/styles/` wurde zu einem Liquid-Glass-Look weiterentwickelt (orientiert an Apples Human Interface Guidelines): durchscheinende Flächen mit `backdrop-filter`, schwebende Navigation, Kapsel-Buttons und konzentrische Radien. Wer in den Systemeinstellungen weniger Transparenz oder Bewegung wünscht, bekommt deckende Flächen ohne Animation (`prefers-reduced-transparency`, `prefers-reduced-motion`). Zustände, die es erst mit Interaktion gibt (Hinweise, Fehler, leere Liste), liegen in `src/styles/app.css`.
+- **Design:** Das CSS aus M1 in `src/styles/` wurde neu aufgebaut, orientiert an den Produktseiten von Rayon und Coframe: große Grotesk-Überschriften, ruhige Flächen ohne Verläufe und kräftige Farbblöcke. Rot, Orange, Ocker und Grün sind für Schweregrad und Produktstatus reserviert. Das Punktmuster (`SignalField`) greift die Signalbögen aus dem Logo auf und wird per Canvas gezeichnet; bei `prefers-reduced-motion` steht es still. Die Schriften Host Grotesk und Geist Mono (beide OFL) kommen als npm-Pakete von Fontsource und werden selbst ausgeliefert, es gibt also keine Anfragen an Google Fonts. Zustände, die es erst mit Interaktion gibt (Hinweise, Fehler, leere Liste), liegen in `src/styles/app.css`.
+- **Produkt-Check auf der Startseite:** Die Startseite beantwortet die Frage „Ist mein Produkt betroffen?“ schon beim Tippen. Dafür fasst `src/lib/products.ts` alle Advisories je Produkt zusammen und bestimmt den dringendsten Status. Findet die Suche nichts, sagt die Seite ausdrücklich, dass das kein Beweis für ein sicheres Produkt ist.
 - **Grenzen:** Die Validierung prüft nur einen Teil des CSAF-Schemas; die vollständige Prüfung gegen das JSON-Schema und die Pflichttests folgt im Backend. Anmeldung und Registrierung sind bis M3 nur Formulare ohne Funktion.
 
 ## Kriterien-Zuordnung M1
@@ -163,13 +167,13 @@ advisoryo/
 │       ├── main.tsx         entry point
 │       ├── App.tsx          routes and shared state
 │       ├── pages/           one component per route
-│       ├── components/      reusable components (cards, tables, filters, badges)
+│       ├── components/      reusable components (cards, tables, filters, product check, signal graphic)
 │       ├── hooks/           custom hooks
-│       ├── lib/             CSAF validation and normalization, filters, upload rules
+│       ├── lib/             CSAF validation and normalization, filters, product summary, upload rules
 │       ├── types/           CSAF format and normalized data model
 │       ├── data/            sample organizations and CSAF documents
-│       ├── styles/          liquid glass design (tokens, layout, components, app states)
-│       └── assets/          logos, hero and not-found illustrations
+│       ├── styles/          design (tokens and base, layout, components, app states)
+│       └── assets/          logos
 ├── README.md
 └── LICENSE
 ```
@@ -178,7 +182,7 @@ advisoryo/
 
 | Path | Content |
 |---|---|
-| `/` | Home page with search and latest advisories |
+| `/` | Home page with product check, search and latest advisories |
 | `/advisories` | List with filters as query parameters (`q`, `severity`, `status`, `org`, `from`, `sort`) |
 | `/advisories/:id` | Advisory detail view, `:id` is the CSAF tracking ID in lower case |
 | `/organizations/:slug` | Public manufacturer profile with its advisories |

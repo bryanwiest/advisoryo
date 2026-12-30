@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import { Icon } from '../components/Icon'
+import { SignalField } from '../components/SignalField'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function LoginPage() {
@@ -19,9 +19,8 @@ export function LoginPage() {
 
   return (
     <main id="main" className="auth">
-      <div className="container">
+      <div className="container auth-layout">
         <section className="form-card auth-card" aria-labelledby="login-title">
-          <span className="icon-tile"><Icon name="user" /></span>
           <h1 id="login-title">Sign in</h1>
           <p className="auth-intro">For publishers and organization managers. Searching advisories works without an account.</p>
 
@@ -74,6 +73,7 @@ export function LoginPage() {
 
           <p className="auth-switch">No account yet? <Link to="/register">Register your organization</Link></p>
         </section>
+        <div className="stage auth-stage"><SignalField shape="shield" /></div>
       </div>
     </main>
   )

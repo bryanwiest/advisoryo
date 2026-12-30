@@ -1,63 +1,49 @@
-/* advisoryo – Additions for the React app (milestone 2) */
+/* advisoryo – States that only exist with interaction in the React app */
 
-/* ---------- States that only exist with interaction ---------- */
-.badge-none { background: linear-gradient(180deg, #7c8aa0, #5b6b82); }
-.status-investigation::before { background: #d97706; --status-ring: rgba(217, 119, 6, 0.2); }
+.status-investigation::before { background: #d97706; }
 
 .button[disabled] {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
-  filter: none;
 }
 
 .notice {
-  position: relative;
-  margin: 0 0 1.25rem;
-  padding: 0.85rem 1.1rem 0.85rem 2.6rem;
+  margin: 0;
+  padding: 1.1rem 1.25rem;
   border-radius: var(--radius);
-  font-size: 0.95rem;
+  background: var(--sky);
+  color: var(--ink);
+  --focus: var(--ink);
 }
 
-.notice::before {
-  content: "i";
-  position: absolute;
-  left: 0.85rem;
-  top: 0.95rem;
-  display: grid;
-  place-items: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--surface);
-  font-size: 0.75rem;
-  font-weight: 800;
-  font-style: normal;
-  line-height: 1;
+.notice a {
+  color: inherit;
+  font-weight: 600;
 }
 
-.notice-success::before {
-  content: "✓";
-  background: var(--low);
-  color: #ffffff;
+.notice-success {
+  background: var(--mint);
 }
 
 .page-head .notice {
   max-width: none;
-  margin-bottom: 1.25rem;
-  color: var(--text);
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+}
+
+.auth-card .notice {
+  margin-bottom: 1.5rem;
 }
 
 .field-error {
   margin: 0;
-  color: var(--critical);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--critical-text);
 }
 
 .field input[aria-invalid="true"] {
-  border-color: var(--critical);
-  box-shadow: 0 0 0 4px rgba(200, 30, 30, 0.15);
+  border-color: var(--critical-text);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--critical) 18%, transparent);
 }
 
 .empty-state {
@@ -65,15 +51,20 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--text-muted);
-  border-style: dashed;
+  margin: 0;
+  padding: 3.5rem 1rem;
   border-radius: var(--radius-lg);
+  background: var(--mist);
+  color: var(--text-muted);
+  text-align: center;
 }
 
 .empty-state p {
   margin: 0;
+}
+
+.empty-state .button-secondary {
+  background: var(--mist-strong);
 }
 
 .validation h2:focus {
@@ -93,7 +84,9 @@
   margin-top: 1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  .field-error { color: #f87171; }
-  .notice::before { color: #04201d; }
+@media (max-width: 48rem) {
+  .data-table td code + code {
+    display: inline;
+    margin-left: 0.5rem;
+  }
 }

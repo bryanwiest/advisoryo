@@ -2,7 +2,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { DownloadJsonButton } from '../components/DownloadJsonButton'
 import { ProductStatusTable } from '../components/ProductStatusTable'
 import { RevisionHistory } from '../components/RevisionHistory'
-import { SeverityBadge } from '../components/SeverityBadge'
+import { SeverityScore } from '../components/SeverityScore'
 import { VulnerabilityPanel } from '../components/VulnerabilityPanel'
 import { findOrganization } from '../data/organizations'
 import { formatDate, isoDate } from '../lib/format'
@@ -60,8 +60,10 @@ export function AdvisoryPage({ advisories }: AdvisoryPageProps) {
                   : `${advisory.id} is published and now listed under Advisories.`}
               </p>
             )}
-            <SeverityBadge severity={advisory.severity} score={advisory.score} />
-            <h1>{advisory.title}</h1>
+            <div className="detail-title">
+              <SeverityScore severity={advisory.severity} score={advisory.score} />
+              <h1>{advisory.title}</h1>
+            </div>
             <ul className="detail-meta">
               <li>
                 by {organization

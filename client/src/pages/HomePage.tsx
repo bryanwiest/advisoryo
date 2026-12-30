@@ -1,10 +1,15 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
-import heroArt from '../assets/img/hero-glass.svg'
 import { AdvisoryCard } from '../components/AdvisoryCard'
 import { Icon } from '../components/Icon'
-import { SearchForm } from '../components/SearchForm'
+import { ProductCheck } from '../components/ProductCheck'
+import { SearchForm, type HomeSearch } from '../components/SearchForm'
+import { SeverityBadge } from '../components/SeverityBadge'
+import { SignalField } from '../components/SignalField'
+import { Walkthrough } from '../components/Walkthrough'
 import { findOrganization, organizations } from '../data/organizations'
 import { newestFirst } from '../lib/filter'
+import { matchProducts, summarizeProducts } from '../lib/products'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import type { Advisory } from '../types/advisory'
 
@@ -12,62 +17,72 @@ interface HomePageProps {
   advisories: Advisory[]
 }
 
+const EXAMPLES = ['NetGate 500', 'CVE-2026-39877', 'Kessler']
+
+const organizationName = (slug: string) => findOrganization(slug)?.name ?? ''
+
 export function HomePage({ advisories }: HomePageProps) {
   useDocumentTitle('')
-  const latest = newestFirst(advisories).slice(0, 4)
-  const cveCount = new Set(advisories.flatMap((advisory) => advisory.cves)).size
-  const criticalCount = advisories.filter((advisory) => advisory.severity === 'critical').length
+  // The search lives here because two components need it: the form changes it, the product check shows the matches.
+  const [search, setSearch] = useState<HomeSearch>({ query: '', severity: '' })
+  const products = matchProducts(summarizeProducts(advisories), search.query, search.severity, organizationName)
+
+  const newest = newestFirst(advisories)
+  const severe = newest.filter(({ severity }) => severity === 'critical' || severity === 'high')
+  const publisher = organizations[0]
 
   return (
-    <main id="main">
+    <main id="main" className="home">
       <section className="hero" aria-labelledby="hero-title">
-        <div className="container">
-          <div className="hero-grid">
-            <div>
-              <p className="eyebrow"><Icon name="shield" /> CSAF 2.0 advisory platform</p>
-              <h1 id="hero-title">
-                Security advisories, <span className="hero-accent">in one place</span>
-              </h1>
-              <p className="lead">
-                Manufacturers publish their advisories as validated CSAF documents.
-                Operators and security teams find out in seconds whether their products are affected.
-              </p>
-              <SearchForm />
-              <ul className="quick-links" aria-label="Popular searches">
-                <li>Popular:</li>
-                <li><Link className="chip chip-critical" to="/advisories?severity=critical">Critical</Link></li>
-                <li><Link className="chip chip-high" to="/advisories?severity=high">High</Link></li>
-                <li><Link className="chip chip-fixed" to="/advisories?status=fixed">Fixed</Link></li>
-                <li><Link className="chip" to="/advisories?sort=severity">Highest severity</Link></li>
-              </ul>
-            </div>
-            <div className="hero-art">
-              <img src={heroArt} alt="" width="560" height="520" />
+        <div className="container hero-text">
+          <h1 id="hero-title">Is your product affected?</h1>
+          <p className="lead">
+            Search security advisories straight from the manufacturers, validated against CSAF&nbsp;2.0.
+            No account needed.
+          </p>
+          <SearchForm search={search} onChange={setSearch} />
+          <p className="examples">
+            Try{' '}
+            {EXAMPLES.map((example) => (
+              <button key={example} type="button" onClick={() => setSearch({ query: example, severity: '' })}>
+                {example}
+              </button>
+            ))}
+          </p>
+        </div>
+        <div className="container container-wide">
+          <div className="stage hero-stage">
+            <SignalField origin={[0.5, 0]} pulse={products.map((product) => product.name).join()} />
+            <div className="stage-content">
+              <ProductCheck products={products} query={search.query.trim()} />
             </div>
           </div>
-
-          <dl className="stats" aria-label="advisoryo in numbers">
-            <div><dt>Published advisories</dt><dd>{advisories.length}</dd></div>
-            <div><dt>Manufacturers</dt><dd>{organizations.length}</dd></div>
-            <div><dt>CVEs covered</dt><dd>{cveCount}</dd></div>
-            <div><dt>Rated critical</dt><dd>{criticalCount}</dd></div>
-          </dl>
         </div>
       </section>
 
-      <section className="latest" aria-labelledby="latest-title">
+      <section className="publishers" aria-labelledby="publishers-title">
+        <div className="container container-wide">
+          <div className="publishers-panel">
+            <h2 id="publishers-title">Published by the manufacturers themselves.</h2>
+            <ul>
+              {organizations.map((organization) => (
+                <li key={organization.slug}>
+                  <Link to={`/organizations/${organization.slug}`}>{organization.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="latest-title">
         <div className="container">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">Just published</p>
-              <h2 id="latest-title">Latest advisories</h2>
-            </div>
-            <Link className="link-arrow" to="/advisories">
-              View all {advisories.length} advisories <Icon name="arrow" />
-            </Link>
+            <h2 id="latest-title">Latest advisories</h2>
+            <Link className="button button-secondary" to="/advisories">View all {advisories.length}</Link>
           </div>
           <ul className="advisory-grid">
-            {latest.map((advisory) => (
+            {newest.slice(0, 4).map((advisory) => (
               <li key={advisory.id}>
                 <AdvisoryCard advisory={advisory} organization={findOrganization(advisory.organizationSlug)} />
               </li>
@@ -76,107 +91,77 @@ export function HomePage({ advisories }: HomePageProps) {
         </div>
       </section>
 
-      <section className="features" aria-labelledby="features-title">
+      <section className="section" aria-labelledby="how-title">
         <div className="container">
           <div className="section-head">
-            <div>
-              <p className="eyebrow">Why advisoryo</p>
-              <h2 id="features-title">Built around the CSAF standard</h2>
-              <p>One format from upload to download, so people and tools read the same advisory.</p>
-            </div>
+            <h2 id="how-title">From a CSAF file to a public advisory</h2>
           </div>
-          <ul className="feature-grid">
-            <li className="feature">
-              <span className="icon-tile"><Icon name="check" /></span>
-              <h3>Validated on upload</h3>
-              <p>Every document is checked against the CSAF rules before anyone can see it.</p>
-            </li>
-            <li className="feature">
-              <span className="icon-tile icon-tile-sky"><Icon name="search" /></span>
-              <h3>Search everything</h3>
-              <p>Find advisories by CVE, product, manufacturer, severity and product status.</p>
-            </li>
-            <li className="feature">
-              <span className="icon-tile icon-tile-indigo"><Icon name="code" /></span>
-              <h3>Machine-readable</h3>
-              <p>Download the original CSAF JSON and feed it straight into your own tooling.</p>
-            </li>
-            <li className="feature">
-              <span className="icon-tile icon-tile-navy"><Icon name="building" /></span>
-              <h3>Verified manufacturers</h3>
-              <p>A platform admin checks every organization before its first advisory goes public.</p>
-            </li>
-          </ul>
+          <Walkthrough />
         </div>
       </section>
 
-      <section className="how" aria-labelledby="how-title">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">Three steps</p>
-              <h2 id="how-title">How it works</h2>
-            </div>
-          </div>
-          <ol className="steps">
-            <li>
-              <h3>Write</h3>
-              <p>Publishers create the advisory in an editor such as Secvisogram and export it as CSAF&nbsp;2.0 JSON.</p>
-            </li>
-            <li>
-              <h3>Upload and validate</h3>
-              <p>advisoryo checks the document against the CSAF rules and lists every error in plain language.</p>
-            </li>
-            <li>
-              <h3>Publish and find</h3>
-              <p>Valid advisories are public right away and searchable by CVE, product, manufacturer, severity and status.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="audiences" aria-labelledby="audiences-title">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <p className="eyebrow">For both sides of a disclosure</p>
-              <h2 id="audiences-title">Who it is for</h2>
-            </div>
-          </div>
+      <section className="section" aria-labelledby="audiences-title">
+        <div className="container container-wide">
+          <h2 className="visually-hidden" id="audiences-title">Who it is for</h2>
           <div className="audience-grid">
-            <article className="audience">
-              <span className="icon-tile"><Icon name="building" /></span>
-              <h3>Manufacturers</h3>
+            <article className="audience audience-operators">
+              <h3>For operators and security teams</h3>
+              <p>
+                Filter all advisories and send the result as a link. Download the original CSAF document
+                and feed it into your own tooling.
+              </p>
+              <Link className="link-arrow" to="/advisories?severity=critical&severity=high">
+                Show critical and high advisories <Icon name="arrow" />
+              </Link>
+              <div className="audience-visual" aria-hidden="true">
+                <div className="window">
+                  <div className="window-bar"><p>/advisories?severity=<b>critical</b>&amp;severity=<b>high</b></p></div>
+                  <ul className="link-sample">
+                    {severe.slice(0, 4).map((advisory) => (
+                      <li key={advisory.id}>
+                        <SeverityBadge severity={advisory.severity} score={advisory.score} />
+                        <span>{advisory.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <article className="audience audience-manufacturers">
+              <h3>For manufacturers</h3>
               <p>
                 Meet your disclosure duties under the EU Cyber Resilience Act without running your own CSAF portal.
-                Organisation managers invite publishers and keep the company profile up to date.
+                A platform admin checks every organization before its first advisory goes public.
               </p>
               <Link className="link-arrow" to="/upload">Upload an advisory <Icon name="arrow" /></Link>
-            </article>
-            <article className="audience">
-              <span className="icon-tile icon-tile-indigo"><Icon name="shield" /></span>
-              <h3>Operators and security teams</h3>
-              <p>
-                Search all advisories without an account, check which product versions are affected
-                and download the original CSAF document for your own tooling.
-              </p>
-              <Link className="link-arrow" to="/advisories">Browse advisories <Icon name="arrow" /></Link>
+              <div className="audience-visual" aria-hidden="true">
+                <div className="window">
+                  <div className="window-bar"><p>/organizations/{publisher.slug}</p></div>
+                  <div className="profile-sample">
+                    <span className="badge badge-verified">Verified manufacturer</span>
+                    <p className="profile-name">{publisher.name}</p>
+                    <dl className="meta">
+                      <dt>Security contact</dt>
+                      <dd>{publisher.securityContact}</dd>
+                      <dt>Advisories</dt>
+                      <dd>{advisories.filter((advisory) => advisory.organizationSlug === publisher.slug).length}</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section className="cta" aria-labelledby="cta-title">
+      <section className="closing" aria-labelledby="closing-title">
+        <SignalField origin={[1, 0.5]} />
         <div className="container">
-          <div className="cta-band">
-            <div>
-              <h2 id="cta-title">Ready to publish your first advisory?</h2>
-              <p>Register your organization, upload a CSAF document and it is searchable the moment it passes validation.</p>
-            </div>
-            <div className="cta-actions">
-              <Link className="button button-large" to="/register">Register organization</Link>
-              <Link className="button button-secondary button-large" to="/advisories">Browse advisories</Link>
-            </div>
+          <h2 id="closing-title">Publish your first advisory.</h2>
+          <div className="closing-actions">
+            <Link className="button" to="/register">Register your organization</Link>
+            <Link className="button button-secondary" to="/upload">Try the upload</Link>
           </div>
         </div>
       </section>

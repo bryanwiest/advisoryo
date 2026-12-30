@@ -1,86 +1,77 @@
-/* advisoryo – Design tokens, glass material, reset, typography and buttons */
+/* advisoryo – Design tokens, reset, typography and buttons */
 
 /* ---------- Design tokens ---------- */
+/* Flat surfaces, one grotesk typeface and large blocks of the brand colours.
+   Red, orange, amber and green are reserved for severity and product status. */
 :root {
+  /* Brand blocks, the same in both colour schemes */
+  --ink: #0a1a28;
   --navy: #0f2a4a;
+  --petrol: #06403d;
   --teal: #14b8a6;
-  --teal-light: #5eead4;
-  --teal-dark: #0f766e;
-  --indigo: #6366f1;
-  --sky: #38bdf8;
+  --mint: #a5f0de;
+  --sky: #c3dcfb;
 
-  --bg: #eef3f9;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --text: #0b1526;
-  --text-muted: #46566c;
-  --border: rgba(15, 42, 74, 0.1);
+  --mist: #eff3f2;
+  --mist-strong: #e1e9e7;
+  --text: var(--ink);
+  --text-muted: #52616d;
+  --line: #dbe3e1;
   /* Form control boundaries need 3:1 against their background (WCAG 1.4.11) */
-  --field-border: rgba(15, 42, 74, 0.42);
-  --accent: var(--teal-dark);
-  --on-accent: #062a33;
-
-  /* Liquid glass: a translucent layer that blurs and brightens what lies beneath */
-  --glass: rgba(255, 255, 255, 0.58);
-  --glass-strong: rgba(255, 255, 255, 0.8);
-  --glass-tint: rgba(255, 255, 255, 0.35);
-  --glass-rim: rgba(255, 255, 255, 0.85);
-  --glass-edge: rgba(15, 42, 74, 0.08);
-  --glass-blur: blur(22px) saturate(180%);
-  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -16px rgba(15, 42, 74, 0.25);
-  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.06), 0 28px 56px -18px rgba(15, 42, 74, 0.35);
-  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(15, 42, 74, 0.28);
-
-  --aurora-1: rgba(20, 184, 166, 0.32);
-  --aurora-2: rgba(99, 102, 241, 0.24);
-  --aurora-3: rgba(56, 189, 248, 0.26);
+  --field-border: #75848d;
+  --accent: #0b6b63;
+  --button: var(--ink);
+  --button-text: #ffffff;
+  --nav-glass: rgba(239, 243, 242, 0.82);
+  /* Focus rings need 3:1 as well; coloured blocks set their own */
+  --focus: #0b7d72;
 
   --critical: #c81e1e;
   --high: #c2410c;
-  --medium: #a16207;
-  --low: #15803d;
+  --medium: #96590a;
+  --low: #147a3b;
+  --unscored: #5b6b78;
+  --critical-text: var(--critical);
+  --high-text: var(--high);
+  --medium-text: var(--medium);
+  --low-text: var(--low);
 
-  /* Concentric corners: inner radius = outer radius minus the padding between them */
-  --radius-xl: 32px;
-  --radius-lg: 26px;
-  --radius: 20px;
-  --radius-sm: 14px;
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius: 14px;
+  --radius-sm: 10px;
   --space: 1rem;
   --max-width: 76rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui,
-    Roboto, sans-serif;
+  font-family: "Host Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light dark;
-  accent-color: var(--teal);
   -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #050a15;
-    --surface: #0d1629;
-    --text: #e8eef7;
-    --text-muted: #a0b0c6;
-    --border: rgba(255, 255, 255, 0.1);
-    --field-border: rgba(255, 255, 255, 0.36);
-    --accent: var(--teal-light);
+    --bg: #0a1014;
+    --surface: #10181d;
+    --mist: #131c21;
+    --mist-strong: #1e2a30;
+    --text: #e9f0ef;
+    --text-muted: #9fb0b6;
+    --line: #26333a;
+    --field-border: #6c7d86;
+    --accent: #6fe3cf;
+    --button: #e9f0ef;
+    --button-text: var(--ink);
+    --nav-glass: rgba(24, 34, 40, 0.82);
+    --focus: var(--teal);
 
-    --glass: rgba(20, 30, 50, 0.52);
-    --glass-strong: rgba(24, 36, 58, 0.78);
-    --glass-tint: rgba(255, 255, 255, 0.06);
-    --glass-rim: rgba(255, 255, 255, 0.16);
-    --glass-edge: rgba(0, 0, 0, 0.35);
-    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
-    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 56px -18px rgba(0, 0, 0, 0.8);
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
-
-    --aurora-1: rgba(20, 184, 166, 0.26);
-    --aurora-2: rgba(99, 102, 241, 0.24);
-    --aurora-3: rgba(14, 116, 144, 0.3);
-
-    --critical: #dc2626;
+    --critical-text: #fb8a8a;
+    --high-text: #fb9a62;
+    --medium-text: #e9b454;
+    --low-text: #6fd492;
   }
 }
 
@@ -96,25 +87,11 @@ html {
 }
 
 body {
-  position: relative;
   min-height: 100vh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.6;
-}
-
-/* Soft coloured light behind all content, so the glass layers have something to refract */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(42rem 32rem at 8% -6%, var(--aurora-1), transparent 70%),
-    radial-gradient(40rem 34rem at 96% 10%, var(--aurora-2), transparent 70%),
-    radial-gradient(46rem 30rem at 60% 108%, var(--aurora-3), transparent 70%);
+  line-height: 1.5;
 }
 
 #root {
@@ -130,40 +107,49 @@ body::before {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
   margin: 0 0 0.5em;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-weight: 750;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.038em;
 }
 
-h2 {
-  font-weight: 700;
+p {
+  text-wrap: pretty;
 }
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
 }
 
 a:hover {
   text-decoration-thickness: 2px;
 }
 
-code {
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Consolas, monospace;
+button {
+  font: inherit;
+}
+
+code,
+pre {
+  font-family: var(--mono);
 }
 
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(20, 184, 166, 0.3);
+  background: var(--mint);
+  color: var(--ink);
 }
 
 img {
@@ -181,7 +167,11 @@ ol {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 calc(var(--space) * 1.25);
+  padding: 0 1.25rem;
+}
+
+.container-wide {
+  max-width: 90rem;
 }
 
 .skip-link {
@@ -192,120 +182,16 @@ ol {
 .skip-link:focus {
   left: var(--space);
   top: var(--space);
-  background: var(--surface);
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
   z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 
 .icon {
+  flex-shrink: 0;
   width: 1.25em;
   height: 1.25em;
-  flex-shrink: 0;
-}
-
-/* ---------- Glass material ---------- */
-/* Liquid Glass is the navigation and controls layer that floats above the content:
-   the header, the hero search, the filter sheet, chips and floating controls. */
-.glass,
-.site-header .header-inner,
-.search-form,
-.filters,
-.notice {
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-rim);
-  box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow);
-}
-
-/* ---------- Content surfaces ---------- */
-/* Content stays solid and quiet underneath, so the glass layer reads as the top layer. */
-.advisory-card,
-.table-wrap,
-.panel,
-.form-card,
-.audience,
-.stats,
-.cta-band,
-.footer-panel,
-.empty-state,
-.remediation-list li,
-.validation-list li {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-/* Accessibility settings: people who ask for less transparency get solid surfaces */
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --glass: var(--surface);
-    --glass-strong: var(--surface);
-  }
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :root {
-    --glass: var(--surface);
-    --glass-strong: var(--surface);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-/* ---------- Buttons ---------- */
-.button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.45rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--teal-light), var(--teal));
-  color: var(--on-accent);
-  font: inherit;
-  font-weight: 650;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -2px 6px rgba(15, 118, 110, 0.25),
-    0 8px 20px -8px rgba(20, 184, 166, 0.65);
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
-}
-
-.button:hover {
-  filter: brightness(1.05);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -2px 6px rgba(15, 118, 110, 0.25),
-    0 14px 28px -10px rgba(20, 184, 166, 0.75);
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
-.button-small {
-  padding: 0.45rem 1rem;
-  font-size: 0.925rem;
-}
-
-.button-large {
-  padding: 0.9rem 1.8rem;
-  font-size: 1.05rem;
 }
 
 .visually-hidden {
@@ -315,4 +201,83 @@ ol {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Without motion, sheets and menus appear at once; a pending visibility transition would block focusing them */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* The navigation is the only translucent layer; people who ask for less transparency get a solid one */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --nav-glass: var(--mist);
+  }
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.15rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--button) 82%, var(--teal));
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-secondary {
+  background: var(--mist);
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  background: var(--mist-strong);
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--text);
+}
+
+.button-ghost:hover {
+  background: var(--mist-strong);
+}
+
+/* The one bright button: it starts the search */
+.button-signal {
+  background: var(--teal);
+  color: var(--ink);
+}
+
+.button-signal:hover {
+  background: #3fd0bd;
+}
+
+.button-small {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.95rem;
 }

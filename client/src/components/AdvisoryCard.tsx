@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { advisoryPath } from '../lib/csaf'
 import { formatDate, isoDate } from '../lib/format'
 import type { Advisory, Organization } from '../types/advisory'
-import { SeverityBadge } from './SeverityBadge'
+import { SeverityScore } from './SeverityScore'
 import { StatusLabel } from './StatusLabel'
 
 interface AdvisoryCardProps {
@@ -14,7 +14,7 @@ export function AdvisoryCard({ advisory, organization }: AdvisoryCardProps) {
   return (
     <article className="advisory-card">
       <header>
-        <SeverityBadge severity={advisory.severity} score={advisory.score} />
+        <SeverityScore severity={advisory.severity} score={advisory.score} />
         <h3><Link to={advisoryPath(advisory)}>{advisory.title}</Link></h3>
       </header>
       <dl className="meta">

@@ -83,7 +83,7 @@ export function UploadPage({ advisories, onPublish }: UploadPageProps) {
         Upload a CSAF 2.0 JSON document. advisoryo validates it and publishes it only if it is valid.
       </PageHead>
 
-      <div className="container container-narrow page-body">
+      <div className="container page-body upload-layout">
         <p className="notice notice-info">
           To try it out, download the sample <a href="/samples/thd-sa-2026-012.json" download>valid advisory</a> or
           the <a href="/samples/invalid-thd-sa-2026-013.json" download>invalid advisory</a> and upload it for

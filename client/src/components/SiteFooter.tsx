@@ -1,18 +1,15 @@
 import { Link } from 'react-router'
-import logo from '../assets/logo/advisoryo.svg'
-import logoDark from '../assets/logo/advisoryo-dark.svg'
+import logo from '../assets/logo/advisoryo-dark.svg'
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="container">
+      <div className="container container-wide">
         <div className="footer-panel">
           <div className="footer-grid">
             <div className="footer-brand">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcSet={logoDark} />
-                <img src={logo} alt="advisoryo" width="132" height="37" />
-              </picture>
+              {/* The footer is dark in both colour schemes */}
+              <img src={logo} alt="advisoryo" width="160" height="45" />
               <p>Validated CSAF 2.0 security advisories from manufacturers, searchable by everyone.</p>
             </div>
             <nav className="footer-col" aria-labelledby="footer-explore">
