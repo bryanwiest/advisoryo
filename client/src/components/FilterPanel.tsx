@@ -40,8 +40,14 @@ export function FilterPanel({ filters, organizations, onChange, onReset, resultC
         }
       }
     }
-    // Focus once the sheet is visible, not while it is still hidden
-    const frame = requestAnimationFrame(() => closeRef.current?.focus())
+    // Focus once the browser lets the sheet take focus; it can need a few frames to become visible
+    let frame = 0
+    let tries = 0
+    const focusClose = () => {
+      closeRef.current?.focus()
+      if (document.activeElement !== closeRef.current && ++tries < 30) frame = requestAnimationFrame(focusClose)
+    }
+    frame = requestAnimationFrame(focusClose)
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close()
     }

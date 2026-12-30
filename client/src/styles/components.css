@@ -1578,3 +1578,11 @@ legend {
     gap: 0.5rem;
   }
 }
+
+/* Without motion the sheet appears at once; a pending visibility transition would block focusing it */
+@media (prefers-reduced-motion: reduce) {
+  .filters-sheet,
+  .main-nav {
+    transition: none !important;
+  }
+}
