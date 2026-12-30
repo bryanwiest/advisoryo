@@ -299,12 +299,13 @@
     top: calc(100% + 0.5rem);
     right: 0;
     left: auto;
-    min-width: 13rem;
+    min-width: 14rem;
     padding: 0.5rem;
     border-radius: var(--radius-lg);
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    /* Nearly opaque, so the hero headline does not show through the menu items */
+    background: var(--menu-glass, rgba(255, 255, 255, 0.94));
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
     border: 1px solid var(--glass-rim);
     box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow-lift);
     opacity: 0;
@@ -327,6 +328,26 @@
   }
 
   .main-nav a:not(.button) {
-    padding: 0.65rem 0.9rem;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --menu-glass: rgba(16, 26, 46, 0.92);
+  }
+}
+
+@media (max-width: 30rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }

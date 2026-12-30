@@ -1553,3 +1553,28 @@ legend {
 .sheet-open body {
   overflow: hidden;
 }
+
+/* Phone advisory cards: the date sits top right next to the badge, so it never wraps alone */
+@media (max-width: 40rem) {
+  .data-table tr:has(.cell-date) td:first-child {
+    flex: 1 1 auto;
+    order: 1;
+  }
+
+  .data-table td.cell-date {
+    order: 2;
+  }
+
+  .data-table tr:has(.cell-date) td:not(:first-child):not(.cell-date) {
+    order: 3;
+  }
+}
+
+/* Upload buttons stack full width on small phones */
+@media (max-width: 30rem) {
+  .form-card .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+}

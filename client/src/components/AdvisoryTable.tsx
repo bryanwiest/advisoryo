@@ -40,7 +40,7 @@ export function AdvisoryTable({ advisories, caption, organizationOf }: AdvisoryT
                 </td>
                 <td className="cell-meta">{advisory.cves.map((cve) => <code key={cve}>{cve}</code>)}</td>
                 <td className="cell-meta"><StatusLabel status={advisory.status} /></td>
-                <td className="cell-meta"><time dateTime={isoDate(advisory.currentReleaseDate)}>{formatDate(advisory.currentReleaseDate)}</time></td>
+                <td className="cell-meta cell-date"><time dateTime={isoDate(advisory.currentReleaseDate)}>{formatDate(advisory.currentReleaseDate)}</time></td>
               </tr>
             )
           })}

@@ -23,18 +23,35 @@ export function FilterPanel({ filters, organizations, onChange, onReset, resultC
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
   const activeCount =
     filters.severities.length + filters.statuses.length + (filters.organization ? 1 : 0) + (filters.publishedAfter ? 1 : 0)
 
   useEffect(() => {
-    if (!open) return
-    closeRef.current?.focus()
+    if (!open || !sheetRef.current) return
+    const toggle = toggleRef.current
+    // Everything outside the sheet becomes inert: walk up from the sheet and disable each ancestor's siblings.
+    const inerted: HTMLElement[] = []
+    for (let node: HTMLElement | null = sheetRef.current; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of node.parentElement?.children ?? []) {
+        if (sibling !== node && sibling instanceof HTMLElement && !sibling.inert && !sibling.classList.contains('filters-backdrop')) {
+          sibling.inert = true
+          inerted.push(sibling)
+        }
+      }
+    }
+    // Focus once the sheet is visible, not while it is still hidden
+    const frame = requestAnimationFrame(() => closeRef.current?.focus())
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close()
     }
     document.addEventListener('keydown', onKeyDown)
     document.documentElement.classList.add('sheet-open')
     return () => {
+      cancelAnimationFrame(frame)
+      for (const element of inerted) element.inert = false
+      // Back to the button that opened the sheet, once it is no longer inert
+      toggle?.focus()
       document.removeEventListener('keydown', onKeyDown)
       document.documentElement.classList.remove('sheet-open')
     }
@@ -42,7 +59,6 @@ export function FilterPanel({ filters, organizations, onChange, onReset, resultC
 
   function close() {
     setOpen(false)
-    toggleRef.current?.focus()
   }
 
   return (
@@ -57,7 +73,7 @@ export function FilterPanel({ filters, organizations, onChange, onReset, resultC
             type="search"
             id="q"
             name="q"
-            placeholder="CVE ID, product or manufacturer"
+            placeholder="CVE or product"
             value={filters.query}
             onChange={(event) => onChange({ ...filters, query: event.target.value })}
           />
@@ -75,9 +91,14 @@ export function FilterPanel({ filters, organizations, onChange, onReset, resultC
         </button>
         </div>
 
-        <div className="filters-sheet form-stack" id="filter-sheet">
+        <div
+          ref={sheetRef}
+          className="filters-sheet form-stack"
+          id="filter-sheet"
+          {...(open ? { role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'filter-sheet-title' } : {})}
+        >
         <div className="filters-sheet-head">
-          <h3>Filters</h3>
+          <h3 id="filter-sheet-title">Filters</h3>
           <button ref={closeRef} className="button button-ghost button-small" type="button" onClick={close} aria-label="Close filters">
             <Icon name="close" />
           </button>
