@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { Icon } from '../components/Icon'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function LoginPage() {
@@ -20,6 +21,7 @@ export function LoginPage() {
     <main id="main" className="auth">
       <div className="container">
         <section className="form-card auth-card" aria-labelledby="login-title">
+          <span className="icon-tile"><Icon name="user" /></span>
           <h1 id="login-title">Sign in</h1>
           <p className="auth-intro">For publishers and organization managers. Searching advisories works without an account.</p>
 

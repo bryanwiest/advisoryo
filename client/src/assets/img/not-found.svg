@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" aria-hidden="true">
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0b1f3a" flood-opacity="0.2"/>
+    </filter>
+    <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+    <radialGradient id="lens" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="0.5" stop-color="#a5f3fc" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0.25"/>
+    </radialGradient>
+  </defs>
+  <g filter="url(#blur)">
+    <circle cx="120" cy="120" r="70" fill="#14b8a6" fill-opacity="0.5"/>
+    <circle cx="210" cy="110" r="60" fill="#6366f1" fill-opacity="0.4"/>
+  </g>
+  <g transform="rotate(-6 130 120)" filter="url(#drop)">
+    <rect x="60" y="34" width="140" height="176" rx="24" fill="url(#pane)" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.5"/>
+    <g fill="#0f2a4a" fill-opacity="0.18">
+      <rect x="84" y="62" width="70" height="10" rx="5"/>
+      <rect x="84" y="86" width="92" height="8" rx="4"/>
+      <rect x="84" y="104" width="80" height="8" rx="4"/>
+      <rect x="84" y="122" width="60" height="8" rx="4"/>
+    </g>
+  </g>
+  <g filter="url(#drop)">
+    <circle cx="196" cy="132" r="46" fill="url(#lens)" stroke="#ffffff" stroke-width="3"/>
+    <path d="M229 165 262 198" stroke="#0f2a4a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M229 165 262 198" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/>
+    <text x="196" y="146" fill="#0f2a4a" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="40" font-weight="800" text-anchor="middle">?</text>
+  </g>
+</svg>

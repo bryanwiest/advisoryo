@@ -1,3 +1,5 @@
+import { Icon } from './Icon'
+
 interface DownloadJsonButtonProps {
   data: unknown
   fileName: string
@@ -17,5 +19,5 @@ export function DownloadJsonButton({ data, fileName, children }: DownloadJsonBut
     URL.revokeObjectURL(url)
   }
 
-  return <button className="button" type="button" onClick={handleClick}>{children}</button>
+  return <button className="button" type="button" onClick={handleClick}><Icon name="download" />{children}</button>
 }

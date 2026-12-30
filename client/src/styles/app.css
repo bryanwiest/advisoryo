@@ -1,25 +1,47 @@
 /* advisoryo – Additions for the React app (milestone 2) */
 
 /* ---------- States that only exist with interaction ---------- */
-.badge-none { background: var(--text-muted); }
-.status-investigation::before { background: var(--medium); }
+.badge-none { background: linear-gradient(180deg, #7c8aa0, #5b6b82); }
+.status-investigation::before { background: #d97706; --status-ring: rgba(217, 119, 6, 0.2); }
 
 .button[disabled] {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+  filter: none;
 }
 
 .notice {
+  position: relative;
   margin: 0 0 1.25rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: 8px;
-  background: var(--surface);
+  padding: 0.85rem 1.1rem 0.85rem 2.6rem;
+  border-radius: var(--radius);
   font-size: 0.95rem;
 }
 
-.notice-success { border-left-color: var(--low); }
+.notice::before {
+  content: "i";
+  position: absolute;
+  left: 0.85rem;
+  top: 0.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1;
+}
+
+.notice-success::before {
+  content: "✓";
+  background: var(--low);
+  color: #ffffff;
+}
 
 .page-head .notice {
   max-width: none;
@@ -35,15 +57,23 @@
 
 .field input[aria-invalid="true"] {
   border-color: var(--critical);
+  box-shadow: 0 0 0 4px rgba(200, 30, 30, 0.15);
 }
 
 .empty-state {
-  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1rem;
   text-align: center;
   color: var(--text-muted);
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  border-style: dashed;
+  border-radius: var(--radius-lg);
+}
+
+.empty-state p {
+  margin: 0;
 }
 
 .validation h2:focus {
@@ -65,4 +95,5 @@
 
 @media (prefers-color-scheme: dark) {
   .field-error { color: #f87171; }
+  .notice::before { color: #04201d; }
 }

@@ -1,41 +1,80 @@
-/* advisoryo – Design tokens, reset, typography and buttons */
+/* advisoryo – Design tokens, glass material, reset, typography and buttons */
 
 /* ---------- Design tokens ---------- */
 :root {
   --navy: #0f2a4a;
   --teal: #14b8a6;
+  --teal-light: #5eead4;
   --teal-dark: #0f766e;
+  --indigo: #6366f1;
+  --sky: #38bdf8;
 
-  --bg: #f8fafc;
+  --bg: #eef3f9;
   --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
+  --text: #0b1526;
+  --text-muted: #46566c;
+  --border: rgba(15, 42, 74, 0.1);
   --accent: var(--teal-dark);
-  --hero-bg: var(--navy);
-  --hero-text: #f1f5f9;
+  --on-accent: #062a33;
 
-  --critical: #b91c1c;
+  /* Liquid glass: a translucent layer that blurs and brightens what lies beneath */
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-tint: rgba(255, 255, 255, 0.35);
+  --glass-rim: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(15, 42, 74, 0.08);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -16px rgba(15, 42, 74, 0.25);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.06), 0 28px 56px -18px rgba(15, 42, 74, 0.35);
+
+  --aurora-1: rgba(20, 184, 166, 0.32);
+  --aurora-2: rgba(99, 102, 241, 0.24);
+  --aurora-3: rgba(56, 189, 248, 0.26);
+
+  --critical: #c81e1e;
   --high: #c2410c;
   --medium: #a16207;
   --low: #15803d;
 
-  --radius: 10px;
+  /* Concentric corners: inner radius = outer radius minus the padding between them */
+  --radius-xl: 32px;
+  --radius-lg: 26px;
+  --radius: 20px;
+  --radius-sm: 14px;
   --space: 1rem;
-  --max-width: 72rem;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max-width: 76rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui,
+    Roboto, sans-serif;
   color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1220;
-    --surface: #111b2e;
-    --text: #e2e8f0;
-    --text-muted: #94a3b8;
-    --border: #1e2a40;
-    --accent: #2dd4bf;
-    --hero-bg: #0f2a4a;
+    --bg: #050a15;
+    --surface: #0d1629;
+    --text: #e8eef7;
+    --text-muted: #a0b0c6;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: var(--teal-light);
+
+    --glass: rgba(20, 30, 50, 0.52);
+    --glass-strong: rgba(24, 36, 58, 0.78);
+    --glass-tint: rgba(255, 255, 255, 0.06);
+    --glass-rim: rgba(255, 255, 255, 0.16);
+    --glass-edge: rgba(0, 0, 0, 0.35);
+    --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 56px -18px rgba(0, 0, 0, 0.8);
+
+    --aurora-1: rgba(20, 184, 166, 0.26);
+    --aurora-2: rgba(99, 102, 241, 0.24);
+    --aurora-3: rgba(14, 116, 144, 0.3);
+
+    --critical: #dc2626;
   }
 }
 
@@ -46,31 +85,79 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: 6rem;
+}
+
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
 }
 
+/* Soft coloured light behind all content, so the glass layers have something to refract */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 32rem at 8% -6%, var(--aurora-1), transparent 70%),
+    radial-gradient(40rem 34rem at 96% 10%, var(--aurora-2), transparent 70%),
+    radial-gradient(46rem 30rem at 60% 108%, var(--aurora-3), transparent 70%);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#root > main {
+  flex: 1 0 auto;
+}
+
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   margin: 0 0 0.5em;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-weight: 700;
 }
 
 a {
   color: var(--accent);
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
   text-decoration-thickness: 2px;
 }
 
+code {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Consolas, monospace;
+}
+
 :focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.3);
 }
 
 img {
@@ -88,7 +175,7 @@ ol {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space);
+  padding: 0 calc(var(--space) * 1.25);
 }
 
 .skip-link {
@@ -101,29 +188,112 @@ ol {
   top: var(--space);
   background: var(--surface);
   padding: 0.5rem 1rem;
-  z-index: 10;
+  border-radius: 999px;
+  z-index: 100;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
+/* ---------- Glass material ---------- */
+/* Every floating surface shares this: translucent fill, blur, a bright rim and a soft shadow. */
+.glass,
+.site-header .header-inner,
+.search-form,
+.advisory-card,
+.filters,
+.table-wrap,
+.panel,
+.form-card,
+.audience,
+.feature,
+.steps li,
+.stats,
+.cta-band,
+.footer-panel,
+.empty-state,
+.notice,
+.remediation-list li,
+.validation-list li {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow);
+}
+
+/* Accessibility settings: people who ask for less transparency get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass: var(--surface);
+    --glass-strong: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- Buttons ---------- */
 .button {
-  display: inline-block;
-  padding: 0.65rem 1.4rem;
-  border: 0;
-  border-radius: var(--radius);
-  background: var(--teal);
-  color: var(--navy);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--teal-light), var(--teal));
+  color: var(--on-accent);
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 6px rgba(15, 118, 110, 0.25),
+    0 8px 20px -8px rgba(20, 184, 166, 0.65);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
 }
 
 .button:hover {
-  background: #2dd4bf;
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -2px 6px rgba(15, 118, 110, 0.25),
+    0 14px 28px -10px rgba(20, 184, 166, 0.75);
+}
+
+.button:active {
+  transform: scale(0.97);
 }
 
 .button-small {
-  padding: 0.35rem 0.9rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.925rem;
+}
+
+.button-large {
+  padding: 0.9rem 1.8rem;
+  font-size: 1.05rem;
 }
 
 .visually-hidden {

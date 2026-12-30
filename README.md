@@ -43,7 +43,7 @@ Alle Pfade relativ zu `client/`.
 | | src/lib/csaf.ts | Z. 11 (Discriminated Union `ValidationResult`), Z. 53 (`validateCsaf(input: unknown)`), Z. 171 (`toAdvisory`) |
 | | src/lib/severity.ts | Z. 31, 35 (Type Guards `value is Severity`) |
 | | src/lib/filter.ts | Z. 6 (`AdvisoryFilters`), Filtern und Sortieren als reine Funktionen |
-| Komponenten | src/components/ | 15 Komponenten, z. B. `AdvisoryCard`, `AdvisoryTable`, `FilterPanel`, `SeverityBadge`, `StatusLabel`, `VulnerabilityPanel`, `ProductStatusTable`, `RevisionHistory`, `ValidationErrors` |
+| Komponenten | src/components/ | 16 Komponenten, z. B. `AdvisoryCard`, `AdvisoryTable`, `FilterPanel`, `SeverityBadge`, `StatusLabel`, `VulnerabilityPanel`, `ProductStatusTable`, `RevisionHistory`, `ValidationErrors` |
 | | src/pages/ | Eine Komponente pro Route |
 | Daten über Props | src/App.tsx | Z. 29–33 (`advisories` und `onPublish` an die Seiten) |
 | | src/components/AdvisoryTable.tsx | Props-Interface Z. 8; wiederverwendet in src/pages/AdvisoriesPage.tsx Z. 63 und src/pages/OrganizationPage.tsx Z. 49 |
@@ -51,7 +51,7 @@ Alle Pfade relativ zu `client/`.
 | | src/components/AdvisoryCard.tsx, SeverityBadge.tsx, StatusLabel.tsx | Kleine Anzeige-Komponenten mit typisierten Props, mehrfach verwendet |
 | useState | src/App.tsx | Z. 18 (alle Advisories), Z. 20 (`publish` ersetzt bzw. ergänzt) |
 | | src/pages/UploadPage.tsx | Z. 21–28 (kontrolliertes Formular, Fehlerliste, Prüfstatus) |
-| | src/pages/RegisterPage.tsx | Z. 33 (ein State-Objekt für das ganze Formular), Z. 36 (abgeleiteter Zustand `passwordsDiffer`) |
+| | src/pages/RegisterPage.tsx | Z. 34 (ein State-Objekt für das ganze Formular), Z. 37 (abgeleiteter Zustand `passwordsDiffer`) |
 | | src/components/SearchForm.tsx | Z. 8–9 |
 | useEffect | src/hooks/useDocumentTitle.ts | Z. 5 (Seitentitel je Route, eigener Hook) |
 | | src/components/Layout.tsx | Z. 11 (bei Routenwechsel nach oben scrollen) |
@@ -72,7 +72,7 @@ Alle Pfade relativ zu `client/`.
 - **Echte CSAF-Dokumente als Beispieldaten:** Die Beispiele in `src/data/csaf/` sind CSAF-2.0-JSON und laufen beim Start durch dieselbe Validierung und Normalisierung wie ein Upload (`src/data/advisories.ts`). So gibt es nur einen Weg vom Dokument zur Anzeige, und das Originaldokument bleibt zum Download erhalten.
 - **Filter in der URL statt im State:** Die Filter stehen als Query-Parameter in der URL (`/advisories?severity=critical&status=fixed`). Damit lassen sich gefilterte Listen als Link teilen, der Zurück-Button funktioniert, und die Suche auf der Startseite verlinkt einfach dorthin.
 - **State in `App` statt Context oder Store:** Es gibt genau einen geteilten Zustand (die Advisories), der über Props an die Seiten geht. Context oder eine Bibliothek wie Redux wären dafür zu viel; in M3 ersetzt ein Fetch gegen das Backend diesen State.
-- **M1-CSS übernommen:** Das Design aus M1 liegt unverändert in `src/styles/`, Ergänzungen für Zustände, die es erst mit Interaktion gibt (Hinweise, Fehler, leere Liste), in `src/styles/app.css`.
+- **Liquid-Glass-Design:** Das CSS aus M1 in `src/styles/` wurde zu einem Liquid-Glass-Look weiterentwickelt (orientiert an Apples Human Interface Guidelines): durchscheinende Flächen mit `backdrop-filter`, schwebende Navigation, Kapsel-Buttons und konzentrische Radien. Wer in den Systemeinstellungen weniger Transparenz oder Bewegung wünscht, bekommt deckende Flächen ohne Animation (`prefers-reduced-transparency`, `prefers-reduced-motion`). Zustände, die es erst mit Interaktion gibt (Hinweise, Fehler, leere Liste), liegen in `src/styles/app.css`.
 - **Grenzen:** Die Validierung prüft nur einen Teil des CSAF-Schemas; die vollständige Prüfung gegen das JSON-Schema und die Pflichttests folgt im Backend. Anmeldung und Registrierung sind bis M3 nur Formulare ohne Funktion.
 
 ## Kriterien-Zuordnung M1
@@ -168,8 +168,8 @@ advisoryo/
 │       ├── lib/             CSAF validation and normalization, filters, upload rules
 │       ├── types/           CSAF format and normalized data model
 │       ├── data/            sample organizations and CSAF documents
-│       ├── styles/          CSS from M1 plus app.css for M2
-│       └── assets/          logos and hero illustration
+│       ├── styles/          liquid glass design (tokens, layout, components, app states)
+│       └── assets/          logos, hero and not-found illustrations
 ├── README.md
 └── LICENSE
 ```

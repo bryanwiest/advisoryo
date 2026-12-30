@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { Icon } from '../components/Icon'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import type { ProductType } from '../types/advisory'
 
@@ -53,6 +54,7 @@ export function RegisterPage() {
     <main id="main" className="auth">
       <div className="container">
         <section className="form-card auth-card auth-card-wide" aria-labelledby="register-title">
+          <span className="icon-tile icon-tile-indigo"><Icon name="building" /></span>
           <h1 id="register-title">Register your organization</h1>
           <p className="auth-intro">
             A platform admin checks every new organization before its first advisory goes public.
