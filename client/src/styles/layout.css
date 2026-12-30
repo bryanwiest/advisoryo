@@ -60,8 +60,18 @@
   box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.3);
 }
 
-.main-nav li:last-child {
-  margin-left: 0.35rem;
+.main-nav {
+  margin-left: auto;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.menu-toggle {
+  display: none;
 }
 
 /* ---------- Sections ---------- */
@@ -258,17 +268,65 @@
 }
 
 /* ---------- Small screens ---------- */
+/* One row: logo, Sign in and a menu button; the links open as a glass popover below the header. */
 @media (max-width: 40rem) {
   .site-header .header-inner {
+    position: relative;
+    flex-wrap: nowrap;
     width: calc(100% - 1rem);
     padding-left: 0.9rem;
   }
 
-  .main-nav a:not(.button) {
-    padding: 0.4rem 0.7rem;
+  .brand img {
+    width: 124px;
   }
 
-  .main-nav li:last-child {
-    margin-left: 0;
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--glass-tint);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .main-nav {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    left: auto;
+    min-width: 13rem;
+    padding: 0.5rem;
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-rim);
+    box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow-lift);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0s linear 0.2s;
+  }
+
+  .menu-open .main-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .main-nav a:not(.button) {
+    padding: 0.65rem 0.9rem;
   }
 }

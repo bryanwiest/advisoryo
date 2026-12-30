@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { Icon } from '../components/Icon'
 import { PageHead } from '../components/PageHead'
 import { ValidationErrors } from '../components/ValidationErrors'
 import { findOrganization, organizations } from '../data/organizations'
@@ -14,6 +15,11 @@ interface UploadPageProps {
   onPublish: (advisory: Advisory) => void
 }
 
+/** File size for people: KB below one megabyte, MB above. */
+function formatSize(bytes: number): string {
+  return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
 export function UploadPage({ advisories, onPublish }: UploadPageProps) {
   useDocumentTitle('Upload advisory')
   const navigate = useNavigate()
@@ -26,6 +32,7 @@ export function UploadPage({ advisories, onPublish }: UploadPageProps) {
   const [confirmed, setConfirmed] = useState(false)
   const [errors, setErrors] = useState<ValidationError[]>([])
   const [checking, setChecking] = useState(false)
+  const [dragging, setDragging] = useState(false)
 
   const organization = findOrganization(organizationSlug)!
   const ownAdvisories = newestFirst(advisories.filter((advisory) => advisory.organizationSlug === organizationSlug))
@@ -150,18 +157,31 @@ export function UploadPage({ advisories, onPublish }: UploadPageProps) {
 
           <div className="field">
             <label htmlFor="document">CSAF document</label>
-            <input
-              type="file"
-              id="document"
-              name="document"
-              accept=".json,application/json"
-              required
-              aria-describedby="document-hint"
-              onChange={(event) => {
-                setFile(event.target.files?.[0] ?? null)
-                setErrors([])
-              }}
-            />
+            {/* The file input covers the whole zone, so clicking, the keyboard and dropping a file all reach it */}
+            <div className={dragging ? 'dropzone is-dragging' : 'dropzone'}>
+              <input
+                type="file"
+                id="document"
+                name="document"
+                accept=".json,application/json"
+                required
+                aria-describedby="document-hint"
+                onDragEnter={() => setDragging(true)}
+                onDragLeave={() => setDragging(false)}
+                onDrop={() => setDragging(false)}
+                onChange={(event) => {
+                  setFile(event.target.files?.[0] ?? null)
+                  setErrors([])
+                }}
+              />
+              <span className="icon-tile"><Icon name="upload" /></span>
+              <p className="dropzone-title">Drop your CSAF JSON here or <span>browse</span></p>
+              {file && (
+                <p className="file-chip">
+                  <Icon name="document" /> {file.name} <small>{formatSize(file.size)}</small>
+                </p>
+              )}
+            </div>
             <p id="document-hint" className="hint">
               JSON only, up to 2 MB. Documents exported from Secvisogram can be uploaded directly.
             </p>
@@ -196,7 +216,7 @@ export function UploadPage({ advisories, onPublish }: UploadPageProps) {
             <button className="button" type="submit" disabled={checking}>
               {checking ? 'Checking…' : 'Validate and publish'}
             </button>
-            <Link to="/advisories">Cancel</Link>
+            <Link className="button button-ghost" to="/advisories">Cancel</Link>
           </div>
         </form>
 

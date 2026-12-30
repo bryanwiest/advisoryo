@@ -14,6 +14,8 @@
   --text: #0b1526;
   --text-muted: #46566c;
   --border: rgba(15, 42, 74, 0.1);
+  /* Form control boundaries need 3:1 against their background (WCAG 1.4.11) */
+  --field-border: rgba(15, 42, 74, 0.42);
   --accent: var(--teal-dark);
   --on-accent: #062a33;
 
@@ -27,6 +29,7 @@
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.3);
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -16px rgba(15, 42, 74, 0.25);
   --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.06), 0 28px 56px -18px rgba(15, 42, 74, 0.35);
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(15, 42, 74, 0.28);
 
   --aurora-1: rgba(20, 184, 166, 0.32);
   --aurora-2: rgba(99, 102, 241, 0.24);
@@ -49,6 +52,7 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui,
     Roboto, sans-serif;
   color-scheme: light dark;
+  accent-color: var(--teal);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,6 +63,7 @@
     --text: #e8eef7;
     --text-muted: #a0b0c6;
     --border: rgba(255, 255, 255, 0.1);
+    --field-border: rgba(255, 255, 255, 0.36);
     --accent: var(--teal-light);
 
     --glass: rgba(20, 30, 50, 0.52);
@@ -69,6 +74,7 @@
     --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
     --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 28px 56px -18px rgba(0, 0, 0, 0.8);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
 
     --aurora-1: rgba(20, 184, 166, 0.26);
     --aurora-2: rgba(99, 102, 241, 0.24);
@@ -199,30 +205,36 @@ ol {
 }
 
 /* ---------- Glass material ---------- */
-/* Every floating surface shares this: translucent fill, blur, a bright rim and a soft shadow. */
+/* Liquid Glass is the navigation and controls layer that floats above the content:
+   the header, the hero search, the filter sheet, chips and floating controls. */
 .glass,
 .site-header .header-inner,
 .search-form,
-.advisory-card,
 .filters,
-.table-wrap,
-.panel,
-.form-card,
-.audience,
-.feature,
-.steps li,
-.stats,
-.cta-band,
-.footer-panel,
-.empty-state,
-.notice,
-.remediation-list li,
-.validation-list li {
+.notice {
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-rim);
   box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow);
+}
+
+/* ---------- Content surfaces ---------- */
+/* Content stays solid and quiet underneath, so the glass layer reads as the top layer. */
+.advisory-card,
+.table-wrap,
+.panel,
+.form-card,
+.audience,
+.stats,
+.cta-band,
+.footer-panel,
+.empty-state,
+.remediation-list li,
+.validation-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
 }
 
 /* Accessibility settings: people who ask for less transparency get solid surfaces */

@@ -155,9 +155,9 @@
 .sort select {
   font: inherit;
   padding: 0.65rem 0.85rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-sm);
-  background: var(--glass-strong);
+  background: var(--surface);
   color: var(--text);
   box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
@@ -172,13 +172,20 @@
   box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22);
 }
 
+/* Native date picker icon follows the colour scheme */
+@media (prefers-color-scheme: dark) {
+  .field input::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.7);
+  }
+}
+
 /* ---------- Stats strip ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
   margin: 2.5rem 0 0;
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
   border-radius: var(--radius-lg);
 }
 
@@ -194,8 +201,9 @@
 
 .stats dd {
   margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-size: clamp(2rem, 4vw, 2.6rem);
   font-weight: 750;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
@@ -229,7 +237,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--card-glow, var(--teal));
-  opacity: 0.16;
+  opacity: 0.1;
   filter: blur(30px);
   pointer-events: none;
 }
@@ -241,7 +249,7 @@
 
 .advisory-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow-lift);
+  box-shadow: var(--shadow-lift);
 }
 
 .advisory-card h3 {
@@ -265,6 +273,21 @@
 .advisory-card .meta a {
   position: relative;
   z-index: 1;
+}
+
+/* Dense data: links are underlined on hover and focus only */
+.meta a,
+.row-org,
+.detail-meta a {
+  text-decoration: none;
+}
+
+.meta a:hover,
+.meta a:focus-visible,
+.row-org:hover,
+.row-org:focus-visible,
+.detail-meta a:hover {
+  text-decoration: underline;
 }
 
 .advisory-card h3 a:hover {
@@ -346,13 +369,24 @@
   list-style: none;
 }
 
+.feature-grid {
+  gap: 2rem 2.5rem;
+}
+
+/* Features are a compact icon list, not cards */
 .feature {
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+}
+
+.feature .icon-tile {
+  grid-row: span 2;
 }
 
 .feature h3 {
-  margin-top: 1rem;
+  margin: 0.2rem 0 0.3rem;
   font-size: 1.1rem;
 }
 
@@ -383,10 +417,11 @@
 .icon-tile-navy { --tile-from: #3b6aa8; --tile-to: var(--navy); }
 
 /* ---------- How it works ---------- */
+/* A numbered line instead of cards: each step sits on a connecting track */
 .steps {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1.75rem;
   list-style: none;
   counter-reset: step;
 }
@@ -394,25 +429,58 @@
 .steps li {
   counter-increment: step;
   position: relative;
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
+  padding-left: 3.75rem;
 }
 
 .steps li::before {
   content: counter(step);
   position: absolute;
-  right: 1.25rem;
-  top: 0.75rem;
-  font-size: 3.25rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  color: var(--text);
-  opacity: 0.08;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  color: var(--accent);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Track between the numbers */
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.375rem;
+  top: 3.25rem;
+  bottom: -1.25rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--teal), transparent);
+  opacity: 0.4;
 }
 
 .steps h3 {
-  margin-top: 1rem;
+  margin: 0.45rem 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+@media (min-width: 40rem) {
+  .steps li {
+    padding: 4rem 1.5rem 0 0;
+  }
+
+  .steps li:not(:last-child)::after {
+    left: 3.5rem;
+    right: 0.75rem;
+    top: 1.375rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
 }
 
 .steps p,
@@ -474,7 +542,7 @@
   background:
     radial-gradient(28rem 18rem at 0% 0%, rgba(20, 184, 166, 0.35), transparent 70%),
     radial-gradient(28rem 18rem at 100% 100%, rgba(99, 102, 241, 0.3), transparent 70%),
-    var(--glass);
+    var(--surface);
 }
 
 .cta-band h2 {
@@ -499,7 +567,7 @@
   .advisory-grid,
   .audience-grid,
   .feature-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .steps {
@@ -518,8 +586,7 @@
 
 /* ---------- Responsive: desktop ---------- */
 @media (min-width: 64rem) {
-  .advisory-grid,
-  .feature-grid {
+  .advisory-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -581,10 +648,54 @@ legend {
 }
 
 .choice input {
-  width: 1.15rem;
-  height: 1.15rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
   margin: 0;
-  accent-color: var(--teal);
+  appearance: none;
+  border: 1.5px solid var(--field-border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.choice input:checked {
+  border-color: var(--teal-dark);
+  background: linear-gradient(180deg, var(--teal), var(--teal-dark));
+}
+
+.choice input[type="checkbox"]:checked::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.65rem;
+  margin-top: -0.12rem;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.choice input[type="radio"]:checked::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.choice input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.choice label {
+  cursor: pointer;
 }
 
 .field textarea {
@@ -760,6 +871,19 @@ legend {
   box-shadow: var(--glass-shine), 0 0 0 1px rgba(20, 184, 166, 0.45), 0 12px 24px -12px rgba(15, 42, 74, 0.45);
 }
 
+.button-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.button-ghost:hover {
+  background: var(--glass-tint);
+  box-shadow: inset 0 0 0 1px var(--border);
+  filter: none;
+}
+
 .breadcrumb ol {
   display: inline-flex;
   flex-wrap: wrap;
@@ -845,6 +969,33 @@ legend {
   overflow-wrap: anywhere;
 }
 
+/* In the narrow sidebar each value sits under its label, so long values never break mid-word */
+.detail-aside .meta {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.detail-aside .meta dt {
+  font-size: 0.8rem;
+}
+
+.detail-aside .meta dd {
+  margin-bottom: 0.65rem;
+}
+
+.detail-aside .meta dd:last-child {
+  margin-bottom: 0;
+}
+
+.detail-aside .meta .code-wrap {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.vuln .meta .badge {
+  font-size: 0.75rem;
+}
+
 .remediation-list {
   display: flex;
   flex-direction: column;
@@ -911,27 +1062,78 @@ legend {
 .form-card {
   padding: 1.75rem;
   border-radius: var(--radius-xl);
-  background: var(--glass-strong);
 }
 
-.field input[type="file"] {
-  padding: 1.1rem;
-  border-style: dashed;
-  border-width: 2px;
-  border-color: rgba(20, 184, 166, 0.45);
+/* CSAF dropzone: the real file input covers the zone, so click, keyboard and drag and drop all work */
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.75rem 1.25rem;
+  border: 2px dashed rgba(20, 184, 166, 0.55);
+  border-radius: var(--radius);
+  background: rgba(20, 184, 166, 0.05);
+  text-align: center;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+  border-color: var(--teal);
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.dropzone:focus-within {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 
-.field input[type="file"]::file-selector-button {
-  margin-right: 1rem;
-  padding: 0.45rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--teal-light), var(--teal));
-  color: var(--on-accent);
-  font: inherit;
+.dropzone-title {
+  margin: 0;
   font-weight: 650;
-  cursor: pointer;
+}
+
+.dropzone-title span {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dropzone .icon-tile {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.file-chip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.file-chip small {
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .choice input[type="checkbox"]:required + label::after {
@@ -986,9 +1188,10 @@ legend {
 .auth {
   position: relative;
   padding: 2.5rem 0 4rem;
+  overflow-x: clip;
 }
 
-/* Two glass orbs behind the card */
+/* Two soft pools of light behind the card */
 .auth::before,
 .auth::after {
   content: "";
@@ -1001,19 +1204,19 @@ legend {
 .auth::before {
   top: 2rem;
   left: calc(50% - 22rem);
-  width: 14rem;
-  height: 14rem;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9), rgba(94, 234, 212, 0.55) 40%, rgba(20, 184, 166, 0.15) 75%);
-  filter: blur(2px);
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.35), transparent 70%);
+  filter: blur(40px);
 }
 
 .auth::after {
   bottom: 3rem;
   right: calc(50% - 22rem);
-  width: 10rem;
-  height: 10rem;
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), rgba(165, 180, 252, 0.6) 40%, rgba(99, 102, 241, 0.15) 75%);
-  filter: blur(2px);
+  width: 18rem;
+  height: 18rem;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3), transparent 70%);
+  filter: blur(40px);
 }
 
 .auth-card {
@@ -1118,4 +1321,235 @@ legend {
   display: block;
   width: min(18rem, 70%);
   margin: 0 0 1.5rem;
+}
+
+/* ---------- Filter sheet (phones and tablets) ---------- */
+/* Below 56rem the filters collapse into a "Filters (n)" button next to the search field.
+   The button opens the filters as a glass sheet from the bottom of the screen. */
+.filters-toggle,
+.filters-sheet-head,
+.filters-show,
+.filters-backdrop {
+  display: none;
+}
+
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--teal-dark);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+@media (max-width: 55.98rem) {
+  /* backdrop-filter would make the aside the containing block of the fixed sheet, so the aside stays plain */
+  .filters {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .filters > h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .filters-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+    padding: 0.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-rim);
+    box-shadow: var(--glass-shine), 0 0 0 1px var(--glass-edge), var(--shadow);
+  }
+
+  .filters-bar .field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .filters-bar .field input {
+    width: 100%;
+  }
+
+  .filters-bar .field label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .filters-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    min-height: 2.9rem;
+  }
+
+  .filters-sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-rim);
+    border-bottom: 0;
+    box-shadow: var(--glass-shine), 0 -20px 50px -20px rgba(0, 0, 0, 0.45);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+
+  .filters.is-open .filters-sheet {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.35s var(--ease);
+  }
+
+  /* Grabber, as on a system sheet */
+  .filters-sheet::before {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 5px;
+    margin: 0 auto 0.75rem;
+    border-radius: 999px;
+    background: var(--text-muted);
+    opacity: 0.4;
+  }
+
+  .filters-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .filters-sheet-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .filters-sheet .form-actions {
+    position: sticky;
+    bottom: calc(-1.25rem - env(safe-area-inset-bottom));
+    margin: 0 -1.25rem calc(-1.25rem - env(safe-area-inset-bottom));
+    padding: 0.9rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+    background: var(--glass-strong);
+    border-top: 1px solid var(--border);
+  }
+
+  .filters-show {
+    display: inline-flex;
+    flex: 1;
+  }
+
+  .filters.is-open .filters-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    border: 0;
+    background: rgba(5, 10, 21, 0.4);
+  }
+
+  .filters-sheet .form-stack {
+    gap: 1.1rem;
+  }
+}
+
+/* ---------- Data tables on phones: one stacked card per row ---------- */
+@media (max-width: 40rem) {
+  .table-wrap {
+    overflow: visible;
+  }
+
+  .data-table,
+  .data-table tbody {
+    display: block;
+  }
+
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .data-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .data-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .data-table td.cell-full {
+    flex-basis: 100%;
+  }
+
+  .data-table td.cell-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .data-table td[data-label]::before {
+    content: attr(data-label) " ";
+  }
+
+  .data-table td code + code {
+    display: inline;
+    margin-left: 0.5rem;
+  }
+
+  .row-title {
+    min-width: 0;
+  }
+}
+
+.filters-bar {
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 55.98rem) {
+  .filters-bar {
+    margin-bottom: 0;
+  }
+}
+
+/* Page behind an open filter sheet does not scroll */
+.sheet-open body {
+  overflow: hidden;
 }

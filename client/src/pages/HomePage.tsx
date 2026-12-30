@@ -120,17 +120,14 @@ export function HomePage({ advisories }: HomePageProps) {
           </div>
           <ol className="steps">
             <li>
-              <span className="icon-tile icon-tile-navy"><Icon name="document" /></span>
               <h3>Write</h3>
               <p>Publishers create the advisory in an editor such as Secvisogram and export it as CSAF&nbsp;2.0 JSON.</p>
             </li>
             <li>
-              <span className="icon-tile"><Icon name="upload" /></span>
               <h3>Upload and validate</h3>
               <p>advisoryo checks the document against the CSAF rules and lists every error in plain language.</p>
             </li>
             <li>
-              <span className="icon-tile icon-tile-indigo"><Icon name="radar" /></span>
               <h3>Publish and find</h3>
               <p>Valid advisories are public right away and searchable by CVE, product, manufacturer, severity and status.</p>
             </li>

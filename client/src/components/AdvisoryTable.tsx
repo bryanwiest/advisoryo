@@ -31,16 +31,16 @@ export function AdvisoryTable({ advisories, caption, organizationOf }: AdvisoryT
             const organization = organizationOf?.(advisory)
             return (
               <tr key={advisory.id}>
-                <td><SeverityBadge severity={advisory.severity} score={advisory.score} /></td>
-                <td>
+                <td className="cell-full"><SeverityBadge severity={advisory.severity} score={advisory.score} /></td>
+                <td className="cell-full">
                   <Link className="row-title" to={advisoryPath(advisory)}>{advisory.title}</Link>
                   {organization && (
                     <Link className="row-org" to={`/organizations/${organization.slug}`}>{organization.name}</Link>
                   )}
                 </td>
-                <td>{advisory.cves.map((cve) => <code key={cve}>{cve}</code>)}</td>
-                <td><StatusLabel status={advisory.status} /></td>
-                <td><time dateTime={isoDate(advisory.currentReleaseDate)}>{formatDate(advisory.currentReleaseDate)}</time></td>
+                <td className="cell-meta">{advisory.cves.map((cve) => <code key={cve}>{cve}</code>)}</td>
+                <td className="cell-meta"><StatusLabel status={advisory.status} /></td>
+                <td className="cell-meta"><time dateTime={isoDate(advisory.currentReleaseDate)}>{formatDate(advisory.currentReleaseDate)}</time></td>
               </tr>
             )
           })}

@@ -21,9 +21,9 @@ export function ProductStatusTable({ products, caption }: ProductStatusTableProp
         <tbody>
           {products.map((entry) => (
             <tr key={`${entry.productId}-${entry.status}`}>
-              <td>{entry.product}</td>
-              <td>{entry.version || 'all'}</td>
-              <td><StatusLabel status={entry.status} /></td>
+              <td className="cell-full">{entry.product}</td>
+              <td className="cell-meta" data-label="Version">{entry.version || 'all'}</td>
+              <td className="cell-meta"><StatusLabel status={entry.status} /></td>
             </tr>
           ))}
         </tbody>

@@ -1,9 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" aria-hidden="true">
   <defs>
+    <style>
+      .chip-fill { fill: #ffffff; fill-opacity: 0.72; }
+      .chip-rim { stroke: #ffffff; }
+      .chip-text { fill: #0f172a; }
+      .chip-bar { fill: #0f172a; fill-opacity: 0.18; }
+      @media (prefers-color-scheme: dark) {
+        .chip-fill { fill: #16223a; fill-opacity: 0.82; }
+        .chip-rim { stroke: #ffffff; stroke-opacity: 0.28; }
+        .chip-text { fill: #e8eef7; }
+        .chip-bar { fill: #ffffff; fill-opacity: 0.22; }
+      }
+    </style>
     <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="38"/>
     </filter>
-    <filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+    <filter id="drop" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1000" height="1000">
       <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0b1f3a" flood-opacity="0.22"/>
     </filter>
     <linearGradient id="pane" x1="0" y1="0" x2="1" y2="1">
@@ -25,11 +37,6 @@
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="orb" cx="0.35" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.35" stop-color="#a5f3fc" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#6366f1" stop-opacity="0.35"/>
-    </radialGradient>
     <clipPath id="shieldClip">
       <path d="M280 112 372 145v74c0 61-39 105-92 126-53-21-92-65-92-126v-74Z"/>
     </clipPath>
@@ -71,34 +78,29 @@
 
   <!-- Floating chip: severity -->
   <g transform="translate(36 300)" filter="url(#drop)">
-    <rect width="176" height="76" rx="24" fill="#ffffff" fill-opacity="0.72"/>
-    <rect x="0.75" y="0.75" width="174.5" height="74.5" rx="23.25" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <rect width="176" height="76" rx="24" class="chip-fill"/>
+    <rect x="0.75" y="0.75" width="174.5" height="74.5" rx="23.25" fill="none" class="chip-rim" stroke-width="1.5"/>
     <rect x="18" y="18" width="78" height="24" rx="12" fill="#dc2626"/>
     <text x="57" y="35" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Critical</text>
-    <text x="108" y="36" fill="#0f172a" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">9.8</text>
-    <rect x="18" y="52" width="118" height="7" rx="3.5" fill="#0f172a" fill-opacity="0.18"/>
+    <text x="108" y="36" class="chip-text" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" font-weight="700">9.8</text>
+    <rect x="18" y="52" width="118" height="7" rx="3.5" class="chip-bar"/>
   </g>
 
   <!-- Floating chip: product status -->
   <g transform="translate(360 372)" filter="url(#drop)">
-    <rect width="168" height="64" rx="22" fill="#ffffff" fill-opacity="0.72"/>
-    <rect x="0.75" y="0.75" width="166.5" height="62.5" rx="21.25" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <rect width="168" height="64" rx="22" class="chip-fill"/>
+    <rect x="0.75" y="0.75" width="166.5" height="62.5" rx="21.25" fill="none" class="chip-rim" stroke-width="1.5"/>
     <circle cx="30" cy="32" r="12" fill="#16a34a"/>
     <path d="m24.5 32.2 3.8 3.8 7-7.4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="52" y="29" fill="#0f172a" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">Fixed</text>
-    <rect x="52" y="38" width="92" height="7" rx="3.5" fill="#0f172a" fill-opacity="0.18"/>
+    <text x="52" y="29" class="chip-text" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700">Fixed</text>
+    <rect x="52" y="38" width="92" height="7" rx="3.5" class="chip-bar"/>
   </g>
 
   <!-- Floating chip: CSAF JSON -->
   <g transform="translate(372 64)" filter="url(#drop)">
-    <rect width="132" height="56" rx="20" fill="#ffffff" fill-opacity="0.6"/>
-    <rect x="0.75" y="0.75" width="130.5" height="54.5" rx="19.25" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-    <text x="66" y="34" fill="#0f2a4a" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">{ CSAF }</text>
+    <rect width="132" height="56" rx="20" class="chip-fill"/>
+    <rect x="0.75" y="0.75" width="130.5" height="54.5" rx="19.25" fill="none" class="chip-rim" stroke-width="1.5"/>
+    <text x="66" y="34" class="chip-text" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">{ CSAF }</text>
   </g>
 
-  <!-- Glass orbs -->
-  <circle cx="110" cy="150" r="26" fill="url(#orb)"/>
-  <circle cx="486" cy="250" r="14" fill="url(#orb)"/>
-  <circle cx="200" cy="470" r="18" fill="url(#orb)"/>
-  <ellipse cx="102" cy="140" rx="9" ry="5.5" fill="#ffffff" fill-opacity="0.85"/>
 </svg>

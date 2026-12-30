@@ -37,6 +37,7 @@ export function AdvisoriesPage({ advisories }: AdvisoriesPageProps) {
           organizations={organizations}
           onChange={updateFilters}
           onReset={() => setSearchParams({})}
+          resultCount={results.length}
         />
 
         <section className="results" aria-labelledby="results-title">

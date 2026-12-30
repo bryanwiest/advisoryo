@@ -1,12 +1,16 @@
+import { useEffect, useRef, useState } from 'react'
 import { SEVERITIES, SEVERITY_LABELS, STATUSES, STATUS_LABELS } from '../lib/severity'
 import type { AdvisoryFilters } from '../lib/filter'
 import type { Organization } from '../types/advisory'
+import { Icon } from './Icon'
 
 interface FilterPanelProps {
   filters: AdvisoryFilters
   organizations: Organization[]
   onChange: (filters: AdvisoryFilters) => void
   onReset: () => void
+  /** Number of matching advisories, shown on the button that closes the filter sheet */
+  resultCount: number
 }
 
 /** Adds the value to the list if it is checked, otherwise removes it. */
@@ -14,12 +18,39 @@ function toggle<T>(list: T[], value: T, checked: boolean): T[] {
   return checked ? [...list, value] : list.filter((item) => item !== value)
 }
 
-export function FilterPanel({ filters, organizations, onChange, onReset }: FilterPanelProps) {
+export function FilterPanel({ filters, organizations, onChange, onReset, resultCount }: FilterPanelProps) {
+  // Below 56rem the filters live in a sheet that this button opens; on wider screens the sheet is always shown.
+  const [open, setOpen] = useState(false)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const activeCount =
+    filters.severities.length + filters.statuses.length + (filters.organization ? 1 : 0) + (filters.publishedAfter ? 1 : 0)
+
+  useEffect(() => {
+    if (!open) return
+    closeRef.current?.focus()
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    document.documentElement.classList.add('sheet-open')
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.documentElement.classList.remove('sheet-open')
+    }
+  }, [open])
+
+  function close() {
+    setOpen(false)
+    toggleRef.current?.focus()
+  }
+
   return (
-    <aside className="filters" aria-labelledby="filter-title">
+    <aside className={open ? 'filters is-open' : 'filters'} aria-labelledby="filter-title">
       <h2 id="filter-title">Filter</h2>
       {/* Filters apply immediately; the form only groups the fields. */}
-      <form className="form-stack" role="search" onSubmit={(event) => event.preventDefault()}>
+      <form role="search" onSubmit={(event) => event.preventDefault()}>
+        <div className="filters-bar">
         <div className="field">
           <label htmlFor="q">Search</label>
           <input
@@ -30,6 +61,26 @@ export function FilterPanel({ filters, organizations, onChange, onReset }: Filte
             value={filters.query}
             onChange={(event) => onChange({ ...filters, query: event.target.value })}
           />
+        </div>
+        <button
+          ref={toggleRef}
+          className="button button-secondary filters-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="filter-sheet"
+          onClick={() => setOpen(true)}
+        >
+          <Icon name="sliders" /> Filters
+          {activeCount > 0 && <span className="filter-count" aria-label={`${activeCount} active`}>{activeCount}</span>}
+        </button>
+        </div>
+
+        <div className="filters-sheet form-stack" id="filter-sheet">
+        <div className="filters-sheet-head">
+          <h3>Filters</h3>
+          <button ref={closeRef} className="button button-ghost button-small" type="button" onClick={close} aria-label="Close filters">
+            <Icon name="close" />
+          </button>
         </div>
 
         <fieldset>
@@ -98,8 +149,13 @@ export function FilterPanel({ filters, organizations, onChange, onReset }: Filte
 
         <div className="form-actions">
           <button className="button button-secondary" type="button" onClick={onReset}>Reset filters</button>
+          <button className="button filters-show" type="button" onClick={close}>
+            Show {resultCount} {resultCount === 1 ? 'result' : 'results'}
+          </button>
+        </div>
         </div>
       </form>
+      <button className="filters-backdrop" type="button" tabIndex={-1} aria-hidden="true" onClick={close} />
     </aside>
   )
 }
