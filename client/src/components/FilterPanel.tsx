@@ -19,7 +19,7 @@ function toggle<T>(list: T[], value: T, checked: boolean): T[] {
 }
 
 export function FilterPanel({ filters, organizations, onChange, onReset, resultCount }: FilterPanelProps) {
-  // Below 56rem the filters live in a sheet that this button opens; on wider screens the sheet is always shown.
+  // Below 64rem the filters live in a sheet that this button opens; on wider screens the sheet is always shown.
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
